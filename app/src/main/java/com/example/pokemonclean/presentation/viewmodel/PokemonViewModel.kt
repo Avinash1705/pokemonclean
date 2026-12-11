@@ -10,7 +10,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class PokemonViewModel(val useCase: PokemonUseCase) : ViewModel() {
-
+    var limit  = 5
+    var offset   = 0
     var _state = MutableStateFlow<UiState<List<Pokemon>>>(UiState.Loading)
     var state = _state.asStateFlow()
 
@@ -18,7 +19,7 @@ class PokemonViewModel(val useCase: PokemonUseCase) : ViewModel() {
         _state.value = UiState.Loading
        viewModelScope.launch {
            try {
-               _state.value =  UiState.Success(useCase.getPokemonListUseCase(0,5))
+               _state.value =  UiState.Success(useCase.getPokemonListUseCase(limit,offset))
            }
            catch (ex: Exception){
                _state.value = UiState.Error(ex.message ?: "Something went wrong")

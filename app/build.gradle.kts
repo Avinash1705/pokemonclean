@@ -45,4 +45,7 @@ dependencies {
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
     //interceptor
     implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+    //glide
+    implementation("com.github.bumptech.glide:glide:5.0.10")
+    implementation("com.squareup.picasso:picasso:2.8")
 }
